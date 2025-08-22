@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ducal | Portfólio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-gray-900 to-black text-white min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="p-6 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">ducal</h1>
+    <nav class="flex gap-6 text-sm">
+      <a href="#sobre" class="hover:text-blue-400">Sobre</a>
+      <a href="#skills" class="hover:text-blue-400">Skills</a>
+      <a href="#projetos" class="hover:text-blue-400">Projetos</a>
+      <a href="#contato" class="hover:text-blue-400">Contato</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero -->
+    <section class="text-center py-24">
+      <h2 class="text-4xl md:text-6xl font-bold">Olá, eu sou <span class="text-blue-400">ducal</span></h2>
+      <p class="mt-4 text-lg opacity-80">Programador Roblox | Luau | Datastores | UI Design</p>
+      <div class="mt-6 flex justify-center gap-4">
+        <a href="#projetos" class="px-6 py-3 bg-blue-500 rounded-xl font-medium hover:bg-blue-600 transition">Ver Projetos</a>
+        <a href="#contato" class="px-6 py-3 border border-white/20 rounded-xl font-medium hover:bg-white/10 transition">Contato</a>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="max-w-4xl mx-auto px-6 py-16 text-center">
+      <h3 class="text-3xl font-bold mb-6">Sobre Mim</h3>
+      <p class="opacity-80 leading-relaxed">
+        Sou desenvolvedor especializado em <span class="text-blue-400">Luau</span> no Roblox, 
+        trabalhando com <span class="text-blue-400">modules</span>, 
+        <span class="text-blue-400">DataStores</span> e <span class="text-blue-400">UI Design</span>. 
+        Tenho experiência em criar sistemas otimizados, bancos de dados persistentes e interfaces modernas.
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="bg-white/5 py-16">
+      <div class="max-w-5xl mx-auto px-6">
+        <h3 class="text-3xl font-bold text-center mb-12">Minhas Skills</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div class="p-4 bg-white/5 rounded-xl">Luau</div>
+          <div class="p-4 bg-white/5 rounded-xl">Modules</div>
+          <div class="p-4 bg-white/5 rounded-xl">DataStores</div>
+          <div class="p-4 bg-white/5 rounded-xl">UI Design</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="max-w-5xl mx-auto px-6 py-16">
+      <h3 class="text-3xl font-bold text-center mb-12">Projetos</h3>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+          <h4 class="text-xl font-semibold mb-2">Sistema de Banco</h4>
+          <p class="opacity-80">Sistema completo de economia com roubos, depósitos e DataStore persistente.</p>
+        </div>
+        <div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
+          <h4 class="text-xl font-semibold mb-2">Coleção de Itens</h4>
+          <p class="opacity-80">Sistema avançado de coleção com UI dinâmica, ordenação e cache otimizado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="text-center py-16 bg-white/5">
+      <h3 class="text-3xl font-bold mb-6">Entre em Contato</h3>
+      <p class="opacity-80 mb-6">Quer colaborar ou saber mais? Me chama pelo Discord!</p>
+
+      <form id="contactForm" class="max-w-md mx-auto flex flex-col gap-4">
+        <input type="text" id="nome" placeholder="Seu Discord (ex: ducalofc)" required
+               class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+        <textarea id="mensagem" placeholder="Sua mensagem" rows="4" required
+                  class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
+        <button type="submit" class="px-6 py-3 bg-blue-500 rounded-xl font-medium hover:bg-blue-600 transition">
+          Enviar
+        </button>
+      </form>
+      <p id="status" class="mt-4 text-sm opacity-80"></p>
+
+      <script>
+        const form = document.getElementById("contactForm");
+        const status = document.getElementById("status");
+        const webhookURL = "YOUR_WEBHOOK_URL"; // <-- coloque sua webhook do Discord aqui
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const nome = document.getElementById("nome").value;
+          const mensagem = document.getElementById("mensagem").value;
+
+          const payload = {
+            embeds: [
+              {
+                title: "Nova mensagem do portfólio",
+                description: mensagem,
+                color: 5814783,
+                fields: [
+                  { name: "Discord", value: nome, inline: true }
+                ],
+                timestamp: new Date()
+              }
+            ]
+          };
+
+          try {
+            const res = await fetch(webhookURL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+              status.textContent = "Mensagem enviada com sucesso!";
+              status.classList.add("text-green-400");
+              form.reset();
+            } else {
+              throw new Error("Erro ao enviar a mensagem");
+            }
+          } catch (err) {
+            status.textContent = "Falha ao enviar, tente novamente.";
+            status.classList.add("text-red-400");
+            console.error(err);
+          }
+        });
+      </script>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 px-6">
+    <div class="text-sm opacity-70">© <span id="ano"></span> ducal. Criado por amor em programação.</div>
+    <div class="flex items-center gap-3">
+      <a href="https://github.com/seuusuario" target="_blank" class="opacity-80 hover:opacity-100">GitHub</a>
+      <a href="https://mailto:seuemail@email.com" class="opacity-80 hover:opacity-100">E-mail</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("ano").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
