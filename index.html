@@ -141,9 +141,6 @@
 <footer><span id="footerText"></span></footer>
 
 <script>
-/* ================================================================
-   CONFIGURACAO - edite SOMENTE este bloco
-   ================================================================ */
 var CONFIG = {
   nome:   "ducalofc",
   titulo: "Engenheiro de Software  \u00b7  Front-end Developer",
@@ -153,8 +150,6 @@ var CONFIG = {
     { numero: "4+", label: "Projetos" },
     { numero: "\u221e",  label: "Curiosidade"  },
   ],
-
-  /* pct: 0-100 */
   skills: [
       { nome: "Lua",        pct: 80, level: "avançado"      },
       { nome: "HTML",       pct: 90, level: "avançado"      },
@@ -162,8 +157,6 @@ var CONFIG = {
       { nome: "JavaScript", pct: 60, level: "intermediário" },
       { nome: "Python",     pct: 25, level: "iniciante" }
   ],
-
-  /* badge: "hot" | "new" | "promo" | ""  /  link: "" para desativar */
   projetos: [
     {
       tag:   "Novo",
@@ -196,9 +189,7 @@ var CONFIG = {
     },
   ]
 };
-/* ================================================================
-   NAO MEXA ABAIXO
-   ================================================================ */
+
 function render(){
   var c=CONFIG;
   document.title=c.nome+" \u2014 Portfolio";
@@ -256,3 +247,4 @@ render();initReveal();initSkillBars();
 </script>
 </body>
 </html>
+
