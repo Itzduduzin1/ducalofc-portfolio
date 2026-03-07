@@ -1,151 +1,252 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ducal | Portfólio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ducalofc — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --bg:#f7f5f2; --surface:#ffffff; --border:#e8e4df;
+      --text:#1a1714; --muted:#9e9790; --accent2:#0ea5c8;
+      --mono:'DM Mono',monospace; --sans:'DM Sans',sans-serif; --serif:'DM Serif Display',serif;
+    }
+    body { background:var(--bg); color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+    .page { max-width:780px; margin:0 auto; padding:0 24px; }
+    /* NAV */
+    nav { position:sticky; top:0; z-index:100; background:rgba(247,245,242,0.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+    .nav-inner { max-width:780px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:56px; }
+    .nav-logo { font-family:var(--mono); font-size:.8rem; font-weight:500; color:var(--text); text-decoration:none; letter-spacing:.5px; }
+    .nav-logo span { color:var(--accent2); }
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a { font-size:.8rem; font-weight:500; letter-spacing:.5px; text-decoration:none; color:var(--muted); transition:color .2s; }
+    .nav-links a:hover { color:var(--text); }
+    /* HERO */
+    .hero { padding:100px 0 80px; border-bottom:1px solid var(--border); animation:fadeUp .8s ease both; }
+    .hero-eyebrow { font-family:var(--mono); font-size:.72rem; letter-spacing:3px; color:var(--accent2); text-transform:uppercase; margin-bottom:20px; }
+    .hero-name { font-family:var(--serif); font-size:clamp(2.8rem,8vw,5rem); line-height:1.08; letter-spacing:-.5px; color:var(--text); margin-bottom:10px; }
+    .hero-name em { font-style:italic; color:var(--accent2); }
+    .hero-title { font-family:var(--mono); font-size:.85rem; color:var(--muted); letter-spacing:1px; margin-bottom:28px; }
+    .hero-bio { max-width:480px; font-size:.95rem; color:var(--muted); font-weight:300; line-height:1.8; margin-bottom:40px; }
+    .hero-bio b { color:var(--text); font-weight:600; }
+    .hero-cta { display:inline-flex; align-items:center; gap:8px; background:var(--text); color:var(--bg); font-family:var(--mono); font-size:.78rem; font-weight:500; letter-spacing:1px; padding:12px 22px; border-radius:4px; text-decoration:none; transition:background .2s,transform .15s; }
+    .hero-cta:hover { background:var(--accent2); transform:translateY(-1px); }
+    /* SECTIONS */
+    section { padding:80px 0; border-bottom:1px solid var(--border); }
+    section:last-of-type { border-bottom:none; }
+    .section-tag { font-family:var(--mono); font-size:.68rem; letter-spacing:4px; color:var(--muted); text-transform:uppercase; margin-bottom:40px; display:flex; align-items:center; gap:14px; }
+    .section-tag::after { content:''; flex:1; height:1px; background:var(--border); }
+    .section-title { font-family:var(--serif); font-size:2rem; line-height:1.2; margin-bottom:32px; color:var(--text); }
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+    .about-text { font-size:.93rem; color:var(--muted); font-weight:300; line-height:1.85; }
+    .about-text b { color:var(--text); font-weight:600; }
+    .about-stat { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:6px; transition:border-color .2s,transform .2s; }
+    .about-stat:hover { border-color:var(--accent2); transform:translateX(4px); }
+    .stat-number { font-family:var(--serif); font-size:2.4rem; color:var(--text); line-height:1; }
+    .stat-label { font-family:var(--mono); font-size:.7rem; color:var(--muted); letter-spacing:2px; }
+    /* SKILLS */
+    .skills-grid { display:flex; flex-wrap:wrap; gap:10px; }
+    .skill-chip { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:10px 16px; font-family:var(--mono); font-size:.78rem; color:var(--text); font-weight:500; transition:all .2s; cursor:default; }
+    .skill-chip:hover { border-color:var(--accent2); transform:translateY(-2px); box-shadow:0 4px 16px rgba(0,0,0,.06); color:var(--accent2); }
+    .skill-bar { width:32px; height:3px; border-radius:99px; background:var(--border); overflow:hidden; }
+    .skill-fill { height:100%; border-radius:99px; background:var(--accent2); transition:width .5s ease; }
+    .skill-level { font-size:.65rem; color:var(--muted); }
+    /* PROJECTS */
+    .projects-list { display:flex; flex-direction:column; gap:16px; }
+    .project-card { display:flex; align-items:flex-start; gap:20px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:28px; text-decoration:none; color:inherit; transition:all .22s; position:relative; overflow:hidden; }
+    .project-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent2); opacity:0; transition:opacity .2s; }
+    .project-card:hover { border-color:#bde8f5; transform:translateY(-3px); box-shadow:0 8px 32px rgba(0,0,0,.07); }
+    .project-card:hover::before { opacity:1; }
+    .project-inner { flex:1; }
+    .project-tag { font-family:var(--mono); font-size:.65rem; letter-spacing:2px; color:var(--accent2); text-transform:uppercase; margin-bottom:10px; }
+    .project-name { font-family:var(--serif); font-size:1.25rem; color:var(--text); margin-bottom:8px; }
+    .project-desc { font-size:.85rem; color:var(--muted); font-weight:300; line-height:1.7; margin-bottom:14px; }
+    .project-stack { display:flex; gap:8px; flex-wrap:wrap; }
+    .stack-tag { font-family:var(--mono); font-size:.65rem; background:var(--bg); border:1px solid var(--border); border-radius:3px; padding:2px 8px; color:var(--muted); }
+    .project-arrow { font-size:1.3rem; color:var(--muted); transition:color .2s,transform .2s; flex-shrink:0; margin-top:2px; }
+    .project-card:hover .project-arrow { color:var(--accent2); transform:translate(2px,-2px); }
+    /* CONTACT */
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .contact-card { display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px 22px; text-decoration:none; color:var(--text); transition:all .2s; }
+    .contact-card:hover { border-color:#bde8f5; transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.06); }
+    .contact-icon { width:38px; height:38px; min-width:38px; border-radius:8px; background:var(--bg); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; }
+    .contact-icon svg { width:18px; height:18px; fill:var(--accent2); }
+    .contact-info { display:flex; flex-direction:column; }
+    .contact-platform { font-family:var(--mono); font-size:.68rem; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-bottom:2px; }
+    .contact-handle { font-size:.88rem; font-weight:600; color:var(--text); }
+    /* FOOTER */
+    footer { padding:40px 0; display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:.68rem; color:var(--muted); letter-spacing:2px; }
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease,transform .6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @media(max-width:580px){
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .hero-name{font-size:2.6rem}
+      .nav-links{gap:16px}
+    }
+  </style>
 </head>
-<body class="bg-gradient-to-b from-gray-900 to-black text-white min-h-screen flex flex-col">
+<body>
 
-  <!-- Header -->
-  <header class="p-6 flex justify-between items-center">
-    <h1 class="text-2xl font-bold">ducal</h1>
-    <nav class="flex gap-6 text-sm">
-      <a href="#sobre" class="hover:text-blue-400">Sobre</a>
-      <a href="#skills" class="hover:text-blue-400">Skills</a>
-      <a href="#projetos" class="hover:text-blue-400">Projetos</a>
-      <a href="#contato" class="hover:text-blue-400">Contato</a>
-    </nav>
-  </header>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo"><span>./</span><span id="navName"></span></a>
+    <ul class="nav-links">
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projetos">projetos</a></li>
+      <li><a href="#contato">contato</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <main class="flex-1">
-    <!-- Hero -->
-    <section class="text-center py-24">
-      <h2 class="text-4xl md:text-6xl font-bold">Olá, eu sou <span class="text-blue-400">ducal</span></h2>
-      <p class="mt-4 text-lg opacity-80">Programador Roblox | Luau | Datastores | UI Design</p>
-      <div class="mt-6 flex justify-center gap-4">
-        <a href="#projetos" class="px-6 py-3 bg-blue-500 rounded-xl font-medium hover:bg-blue-600 transition">Ver Projetos</a>
-        <a href="#contato" class="px-6 py-3 border border-white/20 rounded-xl font-medium hover:bg-white/10 transition">Contato</a>
-      </div>
-    </section>
+<main class="page">
+  <div class="hero" id="hero">
+    <p class="hero-eyebrow">Olá, eu sou</p>
+    <h1 class="hero-name" id="heroName"></h1>
+    <p class="hero-title" id="heroTitle"></p>
+    <p class="hero-bio" id="heroBio"></p>
+    <a class="hero-cta" href="#contato">Entrar em contato</a>
+  </div>
 
-    <!-- Sobre -->
-    <section id="sobre" class="max-w-4xl mx-auto px-6 py-16 text-center">
-      <h3 class="text-3xl font-bold mb-6">Sobre Mim</h3>
-      <p class="opacity-80 leading-relaxed">
-        Sou desenvolvedor especializado em <span class="text-blue-400">Luau</span> no Roblox, 
-        trabalhando com <span class="text-blue-400">modules</span>, 
-        <span class="text-blue-400">DataStores</span> e <span class="text-blue-400">UI Design</span>. 
-        Tenho experiência em criar sistemas otimizados, bancos de dados persistentes e interfaces modernas.
-      </p>
-    </section>
+  <section id="sobre">
+    <p class="section-tag reveal">01 - sobre</p>
+    <div class="about-grid reveal" id="aboutGrid"></div>
+  </section>
 
-    <!-- Skills -->
-    <section id="skills" class="bg-white/5 py-16">
-      <div class="max-w-5xl mx-auto px-6">
-        <h3 class="text-3xl font-bold text-center mb-12">Minhas Skills</h3>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div class="p-4 bg-white/5 rounded-xl">Luau</div>
-          <div class="p-4 bg-white/5 rounded-xl">Modules</div>
-          <div class="p-4 bg-white/5 rounded-xl">DataStores</div>
-          <div class="p-4 bg-white/5 rounded-xl">UI Design</div>
-        </div>
-      </div>
-    </section>
+  <section id="skills">
+    <p class="section-tag reveal">02 - habilidades</p>
+    <h2 class="section-title reveal">O que eu uso</h2>
+    <div class="skills-grid reveal" id="skillsGrid"></div>
+  </section>
 
-    <!-- Projetos -->
-    <section id="projetos" class="max-w-5xl mx-auto px-6 py-16">
-      <h3 class="text-3xl font-bold text-center mb-12">Projetos</h3>
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
-          <h4 class="text-xl font-semibold mb-2">Sistema de Banco</h4>
-          <p class="opacity-80">Sistema completo de economia com roubos, depósitos e DataStore persistente.</p>
-        </div>
-        <div class="bg-white/5 rounded-xl p-6 hover:bg-white/10 transition">
-          <h4 class="text-xl font-semibold mb-2">Coleção de Itens</h4>
-          <p class="opacity-80">Sistema avançado de coleção com UI dinâmica, ordenação e cache otimizado.</p>
-        </div>
-      </div>
-    </section>
+  <section id="projetos">
+    <p class="section-tag reveal">03 - projetos</p>
+    <h2 class="section-title reveal">O que eu construi</h2>
+    <div class="projects-list reveal" id="projList"></div>
+  </section>
 
-    <!-- Contato -->
-    <section id="contato" class="text-center py-16 bg-white/5">
-      <h3 class="text-3xl font-bold mb-6">Entre em Contato</h3>
-      <p class="opacity-80 mb-6">Quer colaborar ou saber mais? Me chama pelo Discord!</p>
+  <section id="contato">
+    <p class="section-tag reveal">04 - contato</p>
+    <h2 class="section-title reveal">Bora conversar</h2>
+    <div class="contact-grid reveal" id="ctGrid"></div>
+  </section>
+</main>
 
-      <form id="contactForm" class="max-w-md mx-auto flex flex-col gap-4">
-        <input type="text" id="nome" placeholder="Seu Discord (ex: ducalofc)" required
-               class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
-        <textarea id="mensagem" placeholder="Sua mensagem" rows="4" required
-                  class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 focus:outline-none focus:ring-2 focus:ring-blue-400"></textarea>
-        <button type="submit" class="px-6 py-3 bg-blue-500 rounded-xl font-medium hover:bg-blue-600 transition">
-          Enviar
-        </button>
-      </form>
-      <p id="status" class="mt-4 text-sm opacity-80"></p>
+<footer><span id="footerText"></span></footer>
 
-      <script>
-        const form = document.getElementById("contactForm");
-        const status = document.getElementById("status");
-        const webhookURL = "https://discord.com/api/webhooks/1408428963545747547/5N9H5Q0DZb2xawGC29bnKMIx6mQG3wdNx-sf07sWLvB61OB_3wDfLyucpl1yvNCBATGf"; // <-- coloque sua webhook do Discord aqui
+<script>
+/* ================================================================
+   CONFIGURACAO - edite SOMENTE este bloco
+   ================================================================ */
+var CONFIG = {
+  nome:   "ducalofc",
+  titulo: "Engenheiro de Software  \u00b7  Front-end Developer",
+  bio:    "Construo interfaces e experincias web com <b>JavaScript, Lua, HTML e CSS</b>. Apaixonado por cdigo limpo e projetos que fazem sentido.",
 
-        form.addEventListener("submit", async (e) => {
-          e.preventDefault();
+  stats: [
+    { numero: "4+", label: "Projetos" },
+    { numero: "\u221e",  label: "Curiosidade"  },
+  ],
 
-          const nome = document.getElementById("nome").value;
-          const mensagem = document.getElementById("mensagem").value;
+  /* pct: 0-100 */
+  skills: [
+      { nome: "Lua",        pct: 80, level: "avançado"      },
+      { nome: "HTML",       pct: 90, level: "avançado"      },
+      { nome: "CSS",        pct: 85, level: "avançado"      },
+      { nome: "JavaScript", pct: 60, level: "intermediário" },
+      { nome: "Python",     pct: 25, level: "iniciante" }
+  ],
 
-          const payload = {
-            embeds: [
-              {
-                title: "Nova mensagem do portfólio",
-                description: mensagem,
-                color: 5814783,
-                fields: [
-                  { name: "Discord", value: nome, inline: true }
-                ],
-                timestamp: new Date()
-              }
-            ]
-          };
+  /* badge: "hot" | "new" | "promo" | ""  /  link: "" para desativar */
+  projetos: [
+    {
+      tag:   "Novo",
+      nome:  "Link Bio Theux",
+      desc:  "O projeto é um site para produtos de Kiwify, aprendi como funciona a Kiwify e como pode ajudar as pessoas a crescer no Marketing Digital.",
+      stack: ["JavaScript", "HTML", "CSS"],
+      link:  "https://theux.vercel.app"
+    },
+  ],
 
-          try {
-            const res = await fetch(webhookURL, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload)
-            });
+  /* link: "" para esconder */
+  contatos: [
+    {
+      plataforma: "Discord",
+      handle:     "ducalofc",
+      link:       "https://discord.com/users/ducalofc",
+      icon: '<svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
+    },
+    {
+      plataforma: "TikTok",
+      handle:     "@ducalofc",
+      link:       "https://tiktok.com/@ducalofc",
+      icon: '<svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>'
+    },
+  ]
+};
+/* ================================================================
+   NAO MEXA ABAIXO
+   ================================================================ */
+function render(){
+  var c=CONFIG;
+  document.title=c.nome+" \u2014 Portfolio";
+  document.getElementById("navName").textContent=c.nome;
+  document.getElementById("heroName").innerHTML='<em>'+c.nome+'</em>';
+  document.getElementById("heroTitle").textContent=c.titulo;
+  document.getElementById("heroBio").innerHTML=c.bio;
+  document.getElementById("footerText").textContent="\u00a9 "+new Date().getFullYear()+" "+c.nome+" \u00b7"+" Todos os direitos reservados.";
 
-            if (res.ok) {
-              status.textContent = "Mensagem enviada com sucesso!";
-              status.classList.add("text-green-400");
-              form.reset();
-            } else {
-              throw new Error("Erro ao enviar a mensagem");
-            }
-          } catch (err) {
-            status.textContent = "Falha ao enviar, tente novamente.";
-            status.classList.add("text-red-400");
-            console.error(err);
-          }
-        });
-      </script>
-    </section>
-  </main>
+  var statsH=c.stats.map(function(s){
+    return '<div class="about-stat"><div class="stat-number">'+s.numero+'</div><div class="stat-label">'+s.label+'</div></div>';
+  }).join("");
+  document.getElementById("aboutGrid").innerHTML=
+    '<div class="about-text"><p>Sou <b>'+c.nome+'</b>, desenvolvedor apaixonado por construir experincias web com cdigo limpo e interfaces que fazem sentido.</p><p style="margin-top:16px">Trabalho com <b>JavaScript, Lua, HTML e CSS</b> e estou sempre evoluindo e criando projetos que geram valor real.</p></div>'+
+    '<div style="display:flex;flex-direction:column;gap:12px">'+statsH+'</div>';
 
-  <!-- Footer -->
-  <footer class="mt-16 border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 px-6">
-    <div class="text-sm opacity-70">© <span id="ano"></span> ducal. Criado por amor em programação.</div>
-    <div class="flex items-center gap-3">
-      <a href="https://github.com/seuusuario" target="_blank" class="opacity-80 hover:opacity-100">GitHub</a>
-      <a href="https://mailto:seuemail@email.com" class="opacity-80 hover:opacity-100">E-mail</a>
-    </div>
-  </footer>
+  document.getElementById("skillsGrid").innerHTML=c.skills.map(function(s,i){
+    return '<div class="skill-chip" style="animation-delay:'+(i*.07)+'s"><div class="skill-bar"><div class="skill-fill" style="width:0" data-pct="'+s.pct+'"></div></div>'+s.nome+'<span class="skill-level">'+s.level+'</span></div>';
+  }).join("");
 
-  <script>
-    document.getElementById("ano").textContent = new Date().getFullYear();
-  </script>
+  document.getElementById("projList").innerHTML=c.projetos.map(function(p,i){
+    var attr=p.link?'href="'+p.link+'" target="_blank" rel="noopener"':'href="#" onclick="return false"';
+    var stk=p.stack.map(function(t){return '<span class="stack-tag">'+t+'</span>';}).join("");
+    return '<a '+attr+' class="project-card" style="animation-delay:'+(i*.1)+'s"><div class="project-inner"><p class="project-tag">'+p.tag+'</p><h3 class="project-name">'+p.nome+'</h3><p class="project-desc">'+p.desc+'</p><div class="project-stack">'+stk+'</div></div>'+(p.link?'<span class="project-arrow">\u2197</span>':'')+'</a>';
+  }).join("");
+
+  document.getElementById("ctGrid").innerHTML=c.contatos.filter(function(ct){return ct.link;}).map(function(ct){
+    return '<a href="'+ct.link+'" target="_blank" rel="noopener" class="contact-card"><div class="contact-icon">'+ct.icon+'</div><div class="contact-info"><span class="contact-platform">'+ct.plataforma+'</span><span class="contact-handle">'+ct.handle+'</span></div></a>';
+  }).join("");
+}
+
+function initReveal(){
+  var els=document.querySelectorAll(".reveal");
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e,i){
+      if(e.isIntersecting){setTimeout(function(){e.target.classList.add("visible");},i*80);obs.unobserve(e.target);}
+    });
+  },{threshold:.1});
+  els.forEach(function(el){obs.observe(el);});
+}
+
+function initSkillBars(){
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll(".skill-fill").forEach(function(b){b.style.width=b.dataset.pct+"%";});
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.2});
+  var w=document.getElementById("skillsGrid");if(w)obs.observe(w);
+}
+
+render();initReveal();initSkillBars();
+</script>
 </body>
 </html>
-
